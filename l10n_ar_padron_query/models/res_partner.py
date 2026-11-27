@@ -243,7 +243,12 @@ class ResPartner(models.Model):
         # responsabilidad IVA + impuestos + actividades. A13 es la
         # versión liviana que solo trae metadata mínima — quedó como
         # opción en `urls.py` por si algún caller la quiere usar.
-        conn = self.env["l10n_ar.afip.ws.connection"]._get_or_create(
+        # La conexión (token WSAA cacheado) solo es accesible para los
+        # grupos de Contabilidad, pero la consulta al padrón la dispara
+        # cualquier usuario que carga un CUIT en un contacto: se obtiene
+        # con sudo() para que no falle con AccessError (en el onchange
+        # ese error se silenciaba y el autocompletado no traía datos).
+        conn = self.env["l10n_ar.afip.ws.connection"].sudo()._get_or_create(
             company, "ws_sr_constancia_inscripcion", environment,
         )
         try:
