@@ -29,7 +29,11 @@ class ResPartner(models.Model):
 
     @api.depends("vat", "company_id")
     def _compute_l10n_ar_arba_aliquot(self):
-        Padron = self.env["l10n_ar.padron.arba.alicuota"]
+        # El padrón solo es legible para los grupos de Contabilidad, pero
+        # estos campos informativos se muestran en el form del partner a
+        # cualquier usuario interno: se consulta con sudo() para que el
+        # form no falle con AccessError a usuarios sin acceso contable.
+        Padron = self.env["l10n_ar.padron.arba.alicuota"].sudo()
         today = fields.Date.context_today(self)
         for p in self:
             row = Padron.find_for_cuit(
