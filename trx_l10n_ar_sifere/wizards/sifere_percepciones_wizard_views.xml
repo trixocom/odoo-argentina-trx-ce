@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of l10n-ar-edi-community. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="view_sifere_percepciones_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_ar.sifere.percepciones.wizard.form</field>
+        <field name="model">l10n_ar.sifere.percepciones.wizard</field>
+        <field name="arch" type="xml">
+            <form string="SIFERE WEB - Percepciones de IIBB sufridas">
+                <field name="state" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <sheet>
+                    <div invisible="state == 'done'" class="text-muted mb-3">
+                        Genera el TXT para importar en SIFERE WEB, en Carga de deducciones,
+                        Percepciones. Incluye las percepciones de IIBB (y SIRCIP) de los
+                        comprobantes de proveedor publicados con fecha contable en el período.
+                    </div>
+                    <group invisible="state == 'done'">
+                        <group>
+                            <field name="company_id" options="{'no_open': True, 'no_create': True}"
+                                   groups="base.group_multi_company"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'done'">
+                        <group string="Archivo">
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_content" filename="file_name" widget="binary"/>
+                            <field name="record_count"/>
+                            <field name="amount_total"/>
+                        </group>
+                        <group string="Total por jurisdicción">
+                            <field name="summary" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                    <div invisible="state != 'done' or not warnings" class="alert alert-warning" role="alert">
+                        <field name="warnings" nolabel="1"/>
+                    </div>
+                    <field name="line_ids" invisible="state != 'done'" readonly="1">
+                        <list>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="jurisdiction_code"/>
+                            <field name="perception_date"/>
+                            <field name="move_id"/>
+                            <field name="partner_id"/>
+                            <field name="cuit"/>
+                            <field name="voucher_type"/>
+                            <field name="voucher_letter"/>
+                            <field name="pos"/>
+                            <field name="number"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="record" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_generate" type="object" string="Generar TXT"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_back" type="object" string="Cambiar período"
+                            class="btn-secondary" invisible="state != 'done'"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sifere_percepciones_wizard" model="ir.actions.act_window">
+        <field name="name">SIFERE WEB: percepciones sufridas</field>
+        <field name="res_model">l10n_ar.sifere.percepciones.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Contabilidad → Informes → SIFERE (Convenio Multilateral) → Percepciones sufridas -->
+    <menuitem id="menu_sifere_root"
+              name="SIFERE (Convenio Multilateral)"
+              parent="account.menu_finance_reports"
+              groups="account.group_account_invoice"
+              sequence="105"/>
+    <menuitem id="menu_sifere_percepciones"
+              name="Percepciones sufridas (TXT)"
+              parent="menu_sifere_root"
+              action="action_sifere_percepciones_wizard"
+              sequence="10"/>
+</odoo>

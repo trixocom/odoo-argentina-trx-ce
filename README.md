@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **14** | módulos |
+| **15** | módulos |
 | **7** | Web Services AFIP/ARCA implementados |
 | **4** | padrones provinciales (BA, CABA, Santa Fe, Córdoba) |
 | **9** | crones automáticos |
@@ -207,6 +207,8 @@ Cuando emitís a un cliente con CUIT en padrón provincial, el sistema aplica au
 
 **🤖 ARBA WS auto:** para Buenos Aires, hay descarga automática del padrón mensual vía web service del DFE de ARBA. Cron mensual el 1° del mes 09:00 + retry cada hora días 1-5 si falla. Switch on/off por empresa.
 
+**📤 SIFERE WEB — percepciones sufridas:** `trx_l10n_ar_sifere` genera el TXT para importar en SIFERE WEB (Carga de deducciones → Percepciones), en el formato fijo de 51 posiciones. Toma las percepciones de IIBB de los comprobantes de proveedor del período, un registro por comprobante y jurisdicción (901..924), e incluye las de SIRCIP. Sólo depende de `l10n_ar`. Menú: Contabilidad → Informes → SIFERE (Convenio Multilateral).
+
 ---
 
 ### 5️⃣ Funcionalidades transversales
@@ -309,6 +311,7 @@ sudo systemctl restart odoo
 | `l10n_ar_padron_caba` | 19.0.1.3.0 | ✅ Implementado |
 | `l10n_ar_padron_santafe` | 19.0.1.3.0 | ✅ Implementado |
 | `l10n_ar_padron_cordoba` | 19.0.1.3.0 | ✅ Implementado |
+| `trx_l10n_ar_sifere` | 19.0.1.0.0 | ✅ Implementado |
 
 ### ⚠️ Renombrado de módulos (septiembre 2026)
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of l10n-ar-edi-community. See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="view_tax_group_form_sifere" model="ir.ui.view">
+        <field name="name">account.tax.group.form.sifere</field>
+        <field name="model">account.tax.group</field>
+        <field name="inherit_id" ref="account.view_tax_group_form"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="l10n_ar_tribute_afip_code" invisible="1"/>
+                <field name="l10n_ar_sifere_state_id"
+                       invisible="l10n_ar_tribute_afip_code != '07'"
+                       options="{'no_create': True}"/>
+                <field name="l10n_ar_sifere_code"
+                       invisible="l10n_ar_tribute_afip_code != '07' or not l10n_ar_sifere_state_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_tax_group_tree_sifere" model="ir.ui.view">
+        <field name="name">account.tax.group.list.sifere</field>
+        <field name="model">account.tax.group</field>
+        <field name="inherit_id" ref="account.view_tax_group_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="l10n_ar_sifere_state_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>
